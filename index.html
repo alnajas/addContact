@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+      <style>
+    body {
+      background: #1a1a1a;
+    }
+    .contact-card {
+        width: 500px;
+      background: #2c2c2c;
+      color: #fff;
+      padding: 12px 15px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+      margin-left: 400px;
+    }
+    .contact-card:hover {
+      background: #3a3a3a;
+      transform: translateY(-2px);
+    }
+    .contact-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+    .contact-actions button {
+      border: none;
+      background: transparent;
+      color: #fff;
+      margin-left: 8px;
+      transition: 0.2s;
+    }
+    .contact-actions button:hover {
+      color: #ffc107; /* Bootstrap warning yellow */
+    }
+    .contact-actions button.delete:hover {
+      color: #dc3545; /* Bootstrap danger red */
+    }
+  </style>
+</head>
+<body>
+    <div class="rounded shadow-xl bg-black mx-auto" style="width: 500px; height: 500px; margin-top: 50px;">
+            <h1 class="text-center text-white fw-4">Contact</h1>
+    <div>           
+    <img id="profilePreview" 
+       src="https://www.pngall.com/wp-content/uploads/5/Profile-Male-Transparent.png" 
+       alt="Profile" class="rounded-circle border border-2"
+       style="width:80px; height:80px; object-fit:cover;margin-left: 200px;">
+
+  <!-- Hidden File Input -->
+  <input type="file" id="profileInput" accept="image/*" style="display:none;">
+
+  <!-- Button to trigger upload -->
+  <br>
+  <button type="button" class="btn mt-2" onclick="document.getElementById('profileInput').click()">
+    <i class="fa-solid fa-circle-plus fa-xl" style="color: #fcfdfd;margin-left: 215px;"></i>
+  </button>
+</div>
+        <div class=" d-flex flex-column p-5" style="padding-top: 50px;">
+        
+ <div class="input-group mb-2">
+  <span class="input-group-text">
+    <i class="fa-solid fa-user"></i>
+  </span>
+  <input type="text" id="username" class="form-control" placeholder="Enter Name">
+</div>
+
+<div class="input-group">
+  <span class="input-group-text">
+    <i class="fa-solid fa-phone"></i>
+  </span>
+  <input type="text" id="usernumber" class="form-control" placeholder="Enter Number">
+</div>
+        </div>
+
+
+        <div class="mx-auto" style="padding-left: 175px;">
+            <button class="btn btn-light rounded" onclick="cancel(this)">Cancel</button>
+            <button class="btn btn-light rounded" onclick="getcontact(this)">Save</button>
+        </div>
+    </div>
+  <div class="container mt-4">
+    <ul id="contactlist" class="list-unstyled d-flex flex-column gap-3"></ul>
+  </div>
+
+    
+    <script>
+        let currentImage = "https://www.pngall.com/wp-content/uploads/5/Profile-Male-Transparent.png";
+
+  // Handle file selection + preview
+  document.getElementById('profileInput').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('profilePreview').src = e.target.result;
+        currentImage = e.target.result; // store uploaded image for saving
+      }
+      reader.readAsDataURL(file);
+    }
+  });
+
+        function getcontact(){
+            var username=document.getElementById('username').value
+            console.log(username);
+            var usernumber=document.getElementById('usernumber').value
+            console.log(usernumber);
+
+        
+        if(usernumber.value==""){
+            alert('please add number')
+        }
+        else{
+            let li=document.createElement('li')
+            console.log(li);
+            
+         li.innerHTML = `
+        <div class="contact-card">
+          <div class="contact-info">
+            <img id="profilePreview" 
+       src=${currentImage}
+       alt="Profile" class="rounded-circle border border-2"
+       style="width:50px; height:50px; object-fit:cover;">
+            <span>${username} : ${usernumber}</span>
+          </div>
+          <div class="contact-actions">
+            <button onclick="editContact(this)"><i class="fa-solid fa-pencil"></i></button>
+            <button class="delete" onclick="Delete(this)"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `;
+        document.getElementById('contactlist').appendChild(li);
+
+      // Clear input fields
+   
+    cancel()
+
+        }
+        }
+        function cancel(){
+
+      document.getElementById('username').value = "";
+      document.getElementById('usernumber').value = "";
+        }
+
+        function editContact(button){
+         let li = button.closest('.contact-card').querySelector('span');
+        let currenttext = li.textContent;
+
+          //new text added
+          var pro=prompt("Enter",currenttext)
+          if(pro)
+          li.textContent=pro
+         
+        }
+          function Delete(button){
+          
+          let del=button.closest('li')
+          del.remove()
+
+        }
+        
+        function addpro(){
+            let pro=document.getElementById('profile')
+            console.log(pro);
+            let prosrc=pro.src
+            let img=document.createElement('img')
+            img.src='uploads/'
+            
+        }
+
+        
+    </script>
+
+            
+    
+</body>
+</html>
